@@ -1,14 +1,33 @@
 <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
 
-<a-scene background="color: #EDE7DC">
+<style>
+  .pad { position: fixed; left: 16px; bottom: 16px; z-index: 9999;
+         display: grid; grid-template-columns: repeat(3, 56px);
+         grid-template-rows: repeat(3, 56px); gap: 6px; }
+  .actions { position: fixed; right: 16px; bottom: 16px; z-index: 9999;
+             display: flex; flex-direction: column; gap: 8px; }
+  .btn { background: rgba(240, 234, 224, 0.85); color: #6A5144;
+         border: 2px solid #B39A68; border-radius: 14px;
+         font: bold 16px Arial, sans-serif; cursor: pointer;
+         user-select: none; -webkit-user-select: none; touch-action: none; }
+  .btn:active { background: #B9765E; color: #fff; }
+  .pad .btn { font-size: 22px; }
+  .actions .btn { padding: 12px 16px; min-width: 150px; }
+  #b-fwd  { grid-area: 1 / 2; }
+  #b-left { grid-area: 2 / 1; }
+  #b-right{ grid-area: 2 / 3; }
+  #b-back { grid-area: 3 / 2; }
+</style>
+
+<a-scene background="color: #EDE7DC" vr-mode-ui="enabled: false">
 
   <!-- ROOM GEOMETRY -->
   <!-- Floor: warm oak -->
   <a-box position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#B99A79" roughness="0.9"></a-box>
   <!-- Left wall -->
-  <a-box position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#F0EAE0"></a-box>
+  <a-box class="side-wall" position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#F0EAE0"></a-box>
   <!-- Right wall -->
-  <a-box position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#F0EAE0"></a-box>
+  <a-box class="side-wall" position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#F0EAE0"></a-box>
 
   <!-- FEATURE WALL: CHANGE COLOR HERE -->
   <a-box id="accent-wall" position="0 1.5 -4" width="5" height="3" depth="0.1" color="#A8B6A3"></a-box>
@@ -27,39 +46,154 @@
   <a-box position="1.85 1.2 -3.915" width="0.1" height="2.4" depth="0.09" color="#6A5144" roughness="0.8"></a-box>
 
   <!-- RUG -->
-  <a-box position="0.2 0.01 -1.9" width="3.6" height="0.02" depth="2.2" color="#DDD3C3" roughness="1"></a-box>
+  <a-box position="0.2 0.01 -1.7" width="3.6" height="0.02" depth="2.6" color="#DDD3C3" roughness="1"></a-box>
 
-  <!-- HERO CHAIR: MOVE THIS ENTITY -->
-  <a-entity id="chair" position="0 0 -2">
-    <!-- seat -->
-    <a-box position="0 0.42 0" width="0.9" height="0.24" depth="0.85" color="#B9765E" roughness="1"></a-box>
-    <!-- backrest (leans back slightly) -->
-    <a-box position="0 0.9 -0.33" rotation="-8 0 0" width="1.14" height="0.75" depth="0.18" color="#B9765E" roughness="1"></a-box>
+  <!-- SOFA: CHANGE POSITION HERE (against the left wall, facing the TV) -->
+  <a-entity id="sofa" position="-2.02 0 -2.2" rotation="0 90 0">
+    <!-- dark plinth base -->
+    <a-box position="0 0.06 0" width="2.0" height="0.12" depth="0.75" color="#6A5144"></a-box>
+    <!-- main body -->
+    <a-box class="sofa-fabric" position="0 0.3 0" width="2.1" height="0.36" depth="0.85" color="#C9BBA4" roughness="1"></a-box>
+    <!-- backrest -->
+    <a-box class="sofa-fabric" position="0 0.72 -0.34" width="2.1" height="0.6" depth="0.18" color="#C9BBA4" roughness="1"></a-box>
     <!-- armrests -->
-    <a-box position="-0.52 0.55 0" width="0.14" height="0.5" depth="0.8" color="#B9765E" roughness="1"></a-box>
-    <a-box position="0.52 0.55 0" width="0.14" height="0.5" depth="0.8" color="#B9765E" roughness="1"></a-box>
-    <!-- cushion -->
-    <a-box position="0 0.69 -0.17" rotation="-8 0 0" width="0.5" height="0.3" depth="0.1" color="#DDD3C3" roughness="1"></a-box>
-    <!-- walnut legs -->
-    <a-box position="-0.38 0.15 -0.35" width="0.08" height="0.3" depth="0.08" color="#6A5144"></a-box>
-    <a-box position="0.38 0.15 -0.35" width="0.08" height="0.3" depth="0.08" color="#6A5144"></a-box>
-    <a-box position="-0.38 0.15 0.35" width="0.08" height="0.3" depth="0.08" color="#6A5144"></a-box>
-    <a-box position="0.38 0.15 0.35" width="0.08" height="0.3" depth="0.08" color="#6A5144"></a-box>
+    <a-box class="sofa-fabric" position="-0.96 0.55 0" width="0.18" height="0.5" depth="0.85" color="#C9BBA4" roughness="1"></a-box>
+    <a-box class="sofa-fabric" position="0.96 0.55 0" width="0.18" height="0.5" depth="0.85" color="#C9BBA4" roughness="1"></a-box>
+    <!-- two seat cushions -->
+    <a-box position="-0.43 0.55 0.06" width="0.84" height="0.14" depth="0.6" color="#DDD3C3" roughness="1"></a-box>
+    <a-box position="0.43 0.55 0.06" width="0.84" height="0.14" depth="0.6" color="#DDD3C3" roughness="1"></a-box>
   </a-entity>
 
-  <!-- SIDE TABLE (left of the chair) -->
-  <a-cylinder position="-1.2 0.015 -2" radius="0.18" height="0.03" color="#6A5144"></a-cylinder>
-  <a-cylinder position="-1.2 0.265 -2" radius="0.04" height="0.47" color="#6A5144"></a-cylinder>
-  <a-cylinder position="-1.2 0.52 -2" radius="0.25" height="0.04" color="#B39A68" metalness="0.2" roughness="0.5"></a-cylinder>
+  <!-- TV UNIT (right wall) -->
+  <!-- console -->
+  <a-box position="2.23 0.22 -2" width="0.4" height="0.44" depth="1.8" color="#6A5144" roughness="0.8"></a-box>
+  <!-- TV body -->
+  <a-box position="2.395 1.05 -2" width="0.05" height="0.72" depth="1.25" color="#1E1F22"></a-box>
+  <!-- TV screen (turns on with the TV button) -->
+  <a-plane id="tv-screen" position="2.365 1.05 -2" rotation="0 -90 0" width="1.15" height="0.62"
+           material="color: #14171B; emissive: #000000; emissiveIntensity: 0"></a-plane>
 
-  <!-- DECORATIVE DETAIL: the clay disc artwork above is the only decoration -->
+  <!-- SIDE TABLE (in front of the sofa, clear of it in both positions) -->
+  <a-cylinder position="-2 0.015 -0.85" radius="0.18" height="0.03" color="#6A5144"></a-cylinder>
+  <a-cylinder position="-2 0.265 -0.85" radius="0.04" height="0.47" color="#6A5144"></a-cylinder>
+  <a-cylinder position="-2 0.52 -0.85" radius="0.25" height="0.04" color="#B39A68" metalness="0.2" roughness="0.5"></a-cylinder>
+
+  <!-- TABLE LAMP BULB (glows when the lamp is ON) -->
+  <a-sphere id="bulb" position="-2 0.61 -0.85" radius="0.07" segments-width="12" segments-height="8"
+            material="color: #FFE2B0; emissive: #FFC27A; emissiveIntensity: 1"></a-sphere>
 
   <!-- LIGHTING -->
   <a-light type="ambient" color="#FFF1DC" intensity="0.8"></a-light>
   <a-light type="directional" color="#FFE2BD" intensity="0.8" position="-1 4 2"></a-light>
   <a-light type="point" color="#FFD9A8" intensity="0.4" distance="7" position="0 2.4 -1.5"></a-light>
+  <!-- LAMP LIGHT: toggled by the Light button -->
+  <a-light id="lamp" type="point" color="#FFB866" intensity="1.2" distance="4" position="-2 1 -0.85"></a-light>
+  <!-- TV LIGHT: toggled by the TV button (starts OFF) -->
+  <a-light id="tv-light" type="point" color="#9CC4FF" intensity="0" distance="3.5" position="1.7 1.05 -2"></a-light>
 
   <!-- CAMERA -->
   <a-camera position="0 1.6 0" look-controls wasd-controls="acceleration: 18"></a-camera>
 
 </a-scene>
+
+<!-- ON-SCREEN CONTROLS -->
+<div class="pad">
+  <button class="btn" id="b-fwd">&#9650;</button>
+  <button class="btn" id="b-left">&#9664;</button>
+  <button class="btn" id="b-right">&#9654;</button>
+  <button class="btn" id="b-back">&#9660;</button>
+</div>
+
+<div class="actions">
+  <button class="btn" id="b-light">Light: ON</button>
+  <button class="btn" id="b-tv">TV: OFF</button>
+  <button class="btn" id="b-walls">Change Walls</button>
+  <button class="btn" id="b-sofa">Change Sofa</button>
+</div>
+
+<script>
+  // ---------- MOVEMENT BUTTONS ----------
+  var STEP = 0.06;
+  var timer = null;
+
+  function moveCamera(forward, side) {
+    var cam = document.querySelector('a-camera');
+    var yaw = cam.object3D.rotation.y;
+    var p = cam.object3D.position;
+    p.x += (-Math.sin(yaw) * forward + Math.cos(yaw) * side) * STEP;
+    p.z += (-Math.cos(yaw) * forward - Math.sin(yaw) * side) * STEP;
+    p.x = Math.max(-2.2, Math.min(2.2, p.x));
+    p.z = Math.max(-3.6, Math.min(3, p.z));
+  }
+
+  function holdButton(id, forward, side) {
+    var b = document.getElementById(id);
+    function start(e) {
+      e.preventDefault();
+      moveCamera(forward, side);
+      clearInterval(timer);
+      timer = setInterval(function () { moveCamera(forward, side); }, 40);
+    }
+    function stop() { clearInterval(timer); }
+    b.addEventListener('pointerdown', start);
+    b.addEventListener('pointerup', stop);
+    b.addEventListener('pointerleave', stop);
+    b.addEventListener('pointercancel', stop);
+  }
+
+  holdButton('b-fwd', 1, 0);
+  holdButton('b-back', -1, 0);
+  holdButton('b-left', 0, -1);
+  holdButton('b-right', 0, 1);
+
+  // ---------- LAMP LIGHT ON / OFF ----------
+  var lampOn = true;
+  document.getElementById('b-light').addEventListener('click', function () {
+    lampOn = !lampOn;
+    document.getElementById('lamp').setAttribute('light', 'intensity', lampOn ? 1.2 : 0);
+    document.getElementById('bulb').setAttribute('material', {
+      color: lampOn ? '#FFE2B0' : '#8A7B68',
+      emissive: lampOn ? '#FFC27A' : '#000000',
+      emissiveIntensity: lampOn ? 1 : 0
+    });
+    this.textContent = 'Light: ' + (lampOn ? 'ON' : 'OFF');
+  });
+
+  // ---------- TV ON / OFF (screen + TV light) ----------
+  var tvOn = false;
+  document.getElementById('b-tv').addEventListener('click', function () {
+    tvOn = !tvOn;
+    document.getElementById('tv-light').setAttribute('light', 'intensity', tvOn ? 1.1 : 0);
+    document.getElementById('tv-screen').setAttribute('material', {
+      color: tvOn ? '#BFD8FF' : '#14171B',
+      emissive: tvOn ? '#7FB0FF' : '#000000',
+      emissiveIntensity: tvOn ? 1 : 0
+    });
+    this.textContent = 'TV: ' + (tvOn ? 'ON' : 'OFF');
+  });
+
+  // ---------- CHANGE WALL COLORS ----------
+  var wallThemes = [
+    { accent: '#A8B6A3', side: '#F0EAE0' },
+    { accent: '#C58D78', side: '#F0EAE0' },
+    { accent: '#8FA3B5', side: '#EFEAE2' },
+    { accent: '#5F6B63', side: '#E6DED0' }
+  ];
+  var wallIndex = 0;
+  document.getElementById('b-walls').addEventListener('click', function () {
+    wallIndex = (wallIndex + 1) % wallThemes.length;
+    var t = wallThemes[wallIndex];
+    document.getElementById('accent-wall').setAttribute('color', t.accent);
+    var sides = document.querySelectorAll('.side-wall');
+    for (var i = 0; i < sides.length; i++) { sides[i].setAttribute('color', t.side); }
+  });
+
+  // ---------- CHANGE SOFA COLOR ----------
+  var sofaColors = ['#C9BBA4', '#B9765E', '#6F8A6B', '#4F5D75'];
+  var sofaIndex = 0;
+  document.getElementById('b-sofa').addEventListener('click', function () {
+    sofaIndex = (sofaIndex + 1) % sofaColors.length;
+    var parts = document.querySelectorAll('.sofa-fabric');
+    for (var i = 0; i < parts.length; i++) { parts[i].setAttribute('color', sofaColors[sofaIndex]); }
+  });
+</script>

@@ -1,0 +1,65 @@
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+
+<a-scene background="color: #EDE7DC">
+
+  <!-- ROOM GEOMETRY -->
+  <!-- Floor: warm oak -->
+  <a-box position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#B99A79" roughness="0.9"></a-box>
+  <!-- Left wall -->
+  <a-box position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#F0EAE0"></a-box>
+  <!-- Right wall -->
+  <a-box position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#F0EAE0"></a-box>
+
+  <!-- FEATURE WALL: CHANGE COLOR HERE -->
+  <a-box id="accent-wall" position="0 1.5 -4" width="5" height="3" depth="0.1" color="#A8B6A3"></a-box>
+
+  <!-- FEATURE WALL DETAILS -->
+  <!-- Large cream panel (left side) -->
+  <a-box position="-1.2 1.2 -3.92" width="1.5" height="2.4" depth="0.08" color="#F0EAE0"></a-box>
+  <!-- Brass edge strip beside the panel -->
+  <a-box position="-0.43 1.2 -3.91" width="0.03" height="2.4" depth="0.12" color="#B39A68" metalness="0.2" roughness="0.5"></a-box>
+  <!-- Abstract artwork: clay disc on the panel -->
+  <a-cylinder position="-1.2 1.5 -3.875" rotation="90 0 0" radius="0.42" height="0.02" color="#B9765E"></a-cylinder>
+  <!-- 4 walnut battens (right side) -->
+  <a-box position="0.95 1.2 -3.915" width="0.1" height="2.4" depth="0.09" color="#6A5144" roughness="0.8"></a-box>
+  <a-box position="1.25 1.2 -3.915" width="0.1" height="2.4" depth="0.09" color="#6A5144" roughness="0.8"></a-box>
+  <a-box position="1.55 1.2 -3.915" width="0.1" height="2.4" depth="0.09" color="#6A5144" roughness="0.8"></a-box>
+  <a-box position="1.85 1.2 -3.915" width="0.1" height="2.4" depth="0.09" color="#6A5144" roughness="0.8"></a-box>
+
+  <!-- RUG -->
+  <a-box position="0.2 0.01 -1.9" width="3.6" height="0.02" depth="2.2" color="#DDD3C3" roughness="1"></a-box>
+
+  <!-- HERO CHAIR: MOVE THIS ENTITY -->
+  <a-entity id="chair" position="0 0 -2">
+    <!-- seat -->
+    <a-box position="0 0.42 0" width="0.9" height="0.24" depth="0.85" color="#B9765E" roughness="1"></a-box>
+    <!-- backrest (leans back slightly) -->
+    <a-box position="0 0.9 -0.33" rotation="-8 0 0" width="1.14" height="0.75" depth="0.18" color="#B9765E" roughness="1"></a-box>
+    <!-- armrests -->
+    <a-box position="-0.52 0.55 0" width="0.14" height="0.5" depth="0.8" color="#B9765E" roughness="1"></a-box>
+    <a-box position="0.52 0.55 0" width="0.14" height="0.5" depth="0.8" color="#B9765E" roughness="1"></a-box>
+    <!-- cushion -->
+    <a-box position="0 0.69 -0.17" rotation="-8 0 0" width="0.5" height="0.3" depth="0.1" color="#DDD3C3" roughness="1"></a-box>
+    <!-- walnut legs -->
+    <a-box position="-0.38 0.15 -0.35" width="0.08" height="0.3" depth="0.08" color="#6A5144"></a-box>
+    <a-box position="0.38 0.15 -0.35" width="0.08" height="0.3" depth="0.08" color="#6A5144"></a-box>
+    <a-box position="-0.38 0.15 0.35" width="0.08" height="0.3" depth="0.08" color="#6A5144"></a-box>
+    <a-box position="0.38 0.15 0.35" width="0.08" height="0.3" depth="0.08" color="#6A5144"></a-box>
+  </a-entity>
+
+  <!-- SIDE TABLE (left of the chair) -->
+  <a-cylinder position="-1.2 0.015 -2" radius="0.18" height="0.03" color="#6A5144"></a-cylinder>
+  <a-cylinder position="-1.2 0.265 -2" radius="0.04" height="0.47" color="#6A5144"></a-cylinder>
+  <a-cylinder position="-1.2 0.52 -2" radius="0.25" height="0.04" color="#B39A68" metalness="0.2" roughness="0.5"></a-cylinder>
+
+  <!-- DECORATIVE DETAIL: the clay disc artwork above is the only decoration -->
+
+  <!-- LIGHTING -->
+  <a-light type="ambient" color="#FFF1DC" intensity="0.8"></a-light>
+  <a-light type="directional" color="#FFE2BD" intensity="0.8" position="-1 4 2"></a-light>
+  <a-light type="point" color="#FFD9A8" intensity="0.4" distance="7" position="0 2.4 -1.5"></a-light>
+
+  <!-- CAMERA -->
+  <a-camera position="0 1.6 0" look-controls wasd-controls="acceleration: 18"></a-camera>
+
+</a-scene>
